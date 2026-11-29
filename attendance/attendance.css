@@ -15,6 +15,33 @@ body {
   background: #f4f7fb;
 }
 
+.mobile-system-nav {
+  width: min(100%, 560px);
+  margin: 0 auto 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.system-link {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  flex: 1;
+  border: 1px solid #dfe6ef;
+  border-radius: 9px;
+  background: white;
+  color: #506078;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.system-link.active {
+  border-color: #12366a;
+  background: #12366a;
+  color: white;
+}
+
 button,
 input {
   font: inherit;

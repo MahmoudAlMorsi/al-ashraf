@@ -43,6 +43,8 @@ select {
 }
 
 .system-nav-button {
+  display: inline-grid;
+  place-items: center;
   height: 44px;
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -51,6 +53,7 @@ select {
   cursor: pointer;
   padding-inline: 18px;
   font-weight: 800;
+  text-decoration: none;
 }
 
 .system-nav-button.active {

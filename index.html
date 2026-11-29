@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>صفحة متابعة الشغل</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261130">
 </head>
 <body>
   <main class="app">
     <nav class="system-nav" aria-label="أنظمة الشركة">
       <button class="system-nav-button active" type="button" data-view="followUpView">متابعة الشغل</button>
-      <button class="system-nav-button" type="button" data-view="attendanceView">الحضور والانصراف</button>
+      <a class="system-nav-button" href="attendance/index.html?v=20261130">الحضور والانصراف</a>
     </nav>
 
     <div id="followUpView" class="system-view">
@@ -95,6 +95,6 @@
   </main>
 
   <input id="importFile" type="file" accept="application/json,.json" hidden>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261130"></script>
 </body>
 </html>
