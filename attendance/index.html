@@ -9,7 +9,7 @@
   </head>
   <body>
     <nav class="mobile-system-nav" aria-label="أنظمة الشركة">
-      <a class="system-link" href="../index.html?v=20261130">متابعة الشغل</a>
+      <a class="system-link" href="../index.html?home=1">القائمة الرئيسية</a>
       <span class="system-link active">الحضور والانصراف</span>
     </nav>
     <main class="page">
@@ -71,6 +71,7 @@
     </main>
 
     <script>
+      localStorage.setItem("ashraf-last-view", "attendance");
       // أسماء المفاتيح تحفظ التوافق مع السجلات السابقة
       const RECORDS_KEY = "work-attendance-records-v1";
       const HOURLY_RATE_KEY = "work-attendance-hourly-rate-v1";

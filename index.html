@@ -3,98 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>صفحة متابعة الشغل</title>
-  <link rel="stylesheet" href="styles.css?v=20261130">
+  <title>الإشراف</title>
+  <link rel="stylesheet" href="landing.css?v=20261130">
 </head>
 <body>
-  <main class="app">
-    <nav class="system-nav" aria-label="أنظمة الشركة">
-      <button class="system-nav-button active" type="button" data-view="followUpView">متابعة الشغل</button>
-      <a class="system-nav-button" href="attendance/index.html?v=20261130">الحضور والانصراف</a>
-    </nav>
-
-    <div id="followUpView" class="system-view">
-      <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark">م</span>
-        <div>
-          <p class="eyebrow">نظام المتابعة</p>
-          <h1>متابعة شغل الشركة</h1>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <label class="date-card" for="pageDate">
-          <span>التاريخ</span>
-          <input id="pageDate" type="date" aria-label="تاريخ الصفحة">
-        </label>
-        <button class="icon-button" id="printButton" type="button" title="طباعة">طباعة</button>
-      </div>
+  <main class="landing">
+    <header class="landing-header">
+      <span class="landing-mark" aria-hidden="true">إ</span>
+      <p>نظام إدارة الشركة</p>
+      <h1>الإشراف</h1>
     </header>
 
-    <section class="toolbar">
-      <div>
-        <h2>جدول المتابعة اليومي</h2>
-        <p>أضف الصفوف وعدّل الخانات مباشرة</p>
-      </div>
-      <div class="toolbar-actions">
-        <button class="button button-secondary" id="clearButton" type="button">مسح الكل</button>
-        <button class="button button-secondary" id="importButton" type="button">استيراد</button>
-        <button class="button button-secondary" id="exportButton" type="button">تصدير</button>
-      </div>
-    </section>
+    <nav class="landing-menu" aria-label="القائمة الرئيسية">
+      <a class="main-menu-button attendance-button" href="attendance/index.html" data-system="attendance">
+        <span class="menu-icon" aria-hidden="true">◷</span>
+        <strong>حضور وانصراف</strong>
+      </a>
 
-    <section class="add-row-bar" aria-label="إضافة صف جديد">
-      <button class="button button-primary add-row-button" id="addRowButton" type="button">
-        <span aria-hidden="true">+</span>
-        إضافة صف
-      </button>
-    </section>
-
-    <section class="history-panel" aria-label="سجل الصفحات">
-      <div class="history-head">
-        <div>
-          <h2>سجل الأيام</h2>
-          <p>افتح الصفحة المحفوظة لأي تاريخ أو احفظ التاريخ الحالي</p>
-        </div>
-        <button class="button button-primary" id="saveHistoryButton" type="button">حفظ في السجل</button>
-      </div>
-      <div class="history-list" id="historyList"></div>
-    </section>
-
-      <section class="table-shell" aria-label="جدول متابعة الشغل">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-name">اسم العميل</th>
-              <th class="col-number">اللون</th>
-              <th class="col-time">الساعة</th>
-              <th class="col-main">دهان - الأساسي 1</th>
-              <th class="col-main">دهان - الأساسي 2</th>
-              <th class="col-cut">قصافة - 1</th>
-              <th class="col-cut">قصافة - 2</th>
-              <th class="col-check">تمت المعاينة</th>
-              <th class="col-notes">ملاحظات</th>
-              <th class="col-action">حذف</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-      <div class="table-footer">
-        <span id="rowCount">0 صفوف</span>
-        <span>يتم الحفظ تلقائياً على هذا الجهاز</span>
-      </div>
-      </section>
-    </div>
-
-    <section id="attendanceView" class="system-view attendance-view" hidden>
-      <iframe title="نظام الحضور والانصراف" src="attendance/index.html"></iframe>
-    </section>
+      <a class="main-menu-button followup-button" href="follow-up/index.html" data-system="follow-up">
+        <span class="menu-icon" aria-hidden="true">≡</span>
+        <strong>إشراف داخلي</strong>
+      </a>
+    </nav>
   </main>
 
-  <input id="importFile" type="file" accept="application/json,.json" hidden>
-  <script src="script.js?v=20261130"></script>
+  <script src="landing.js?v=20261130"></script>
 </body>
 </html>
