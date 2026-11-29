@@ -35,6 +35,42 @@ select {
   padding: 28px;
 }
 
+.system-nav {
+  max-width: 1500px;
+  margin: 0 auto 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.system-nav-button {
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: #506078;
+  cursor: pointer;
+  padding-inline: 18px;
+  font-weight: 800;
+}
+
+.system-nav-button.active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: white;
+}
+
+.system-view {
+  width: 100%;
+}
+
+.attendance-view iframe {
+  width: 100%;
+  min-height: 900px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+}
+
 .topbar,
 .toolbar,
 .table-shell {

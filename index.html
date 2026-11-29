@@ -8,7 +8,13 @@
 </head>
 <body>
   <main class="app">
-    <header class="topbar">
+    <nav class="system-nav" aria-label="أنظمة الشركة">
+      <button class="system-nav-button active" type="button" data-view="followUpView">متابعة الشغل</button>
+      <button class="system-nav-button" type="button" data-view="attendanceView">الحضور والانصراف</button>
+    </nav>
+
+    <div id="followUpView" class="system-view">
+      <header class="topbar">
       <div class="brand">
         <span class="brand-mark">م</span>
         <div>
@@ -56,7 +62,7 @@
       <div class="history-list" id="historyList"></div>
     </section>
 
-    <section class="table-shell" aria-label="جدول متابعة الشغل">
+      <section class="table-shell" aria-label="جدول متابعة الشغل">
       <div class="table-scroll">
         <table>
           <thead>
@@ -80,6 +86,11 @@
         <span id="rowCount">0 صفوف</span>
         <span>يتم الحفظ تلقائياً على هذا الجهاز</span>
       </div>
+      </section>
+    </div>
+
+    <section id="attendanceView" class="system-view attendance-view" hidden>
+      <iframe title="نظام الحضور والانصراف" src="attendance/index.html"></iframe>
     </section>
   </main>
 

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>سجل الحضور والانصراف</title>
+    <link rel="stylesheet" href="attendance.css?v=simple-structure" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="logo">✓</div>
+        <p class="small-title">سجل العمل الأسبوعي</p>
+        <h1>الحضور والانصراف</h1>
+        <p class="description">سجّل وقتك، ويمكنك تعديل أي يوم سابق.</p>
+        <div class="work-time">مواعيد العمل: <strong>٧ صباحًا – ٧ مساءً</strong></div>
+      </header>
+
+      <section class="card">
+        <div class="week-top">
+          <button id="previous-week" class="week-button" type="button" aria-label="الأسبوع السابق">›</button>
+          <div class="week-name">
+            <h2 id="week-title">هذا الأسبوع</h2>
+            <p id="week-range"></p>
+          </div>
+          <button id="next-week" class="week-button" type="button" aria-label="الأسبوع التالي">‹</button>
+        </div>
+
+        <p id="storage-error" class="storage-error" hidden></p>
+        <div id="days-list" class="days"></div>
+
+        <div class="weekly-total">
+          <span>إجمالي عدد الساعات</span>
+          <strong id="weekly-hours">٠ س ٠ د</strong>
+          <small>مجموع الأيام المكتملة</small>
+        </div>
+
+        <div class="salary-box">
+          <details id="hourly-details" open>
+            <summary>
+              <span>سعر الساعة</span>
+              <span id="hourly-arrow" class="arrow">⌃</span>
+            </summary>
+            <div class="hourly-content">
+              <input
+                id="hourly-rate"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="أدخل السعر"
+              />
+              <small>السعر محفوظ على هذا الجهاز</small>
+            </div>
+          </details>
+
+          <div class="salary-total">
+            <span>إجمالي المرتب</span>
+            <strong id="salary-total">أدخل سعر الساعة</strong>
+            <small>الساعات × سعر الساعة</small>
+          </div>
+        </div>
+
+        <p class="privacy">🔒 السجلات والسعر محفوظة على هذا الهاتف فقط.</p>
+      </section>
+    </main>
+
+    <script>
+      // أسماء المفاتيح تحفظ التوافق مع السجلات السابقة
+      const RECORDS_KEY = "work-attendance-records-v1";
+      const HOURLY_RATE_KEY = "work-attendance-hourly-rate-v1";
+      const RATE_OPEN_KEY = "work-attendance-hourly-rate-collapsed-v1";
+
+      const weekNames = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
+      const arabicNumbers = new Intl.NumberFormat("ar-EG");
+
+      const dateText = new Intl.DateTimeFormat("ar-EG", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      const timeText = new Intl.DateTimeFormat("ar-EG", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
+
+      const daysList = document.querySelector("#days-list");
+      const weekTitle = document.querySelector("#week-title");
+      const weekRange = document.querySelector("#week-range");
+      const storageError = document.querySelector("#storage-error");
+      const weeklyHours = document.querySelector("#weekly-hours");
+      const hourlyRate = document.querySelector("#hourly-rate");
+      const salaryTotal = document.querySelector("#salary-total");
+      const hourlyDetails = document.querySelector("#hourly-details");
+      const hourlyArrow = document.querySelector("#hourly-arrow");
+
+      let weekStart = getSaturday(new Date());
+      let records = {};
+      let canSave = true;
+      let weeklyMinutes = 0;
+
+      function getSaturday(date) {
+        const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const day = result.getDay();
+        result.setDate(result.getDate() - ((day + 1) % 7));
+        return result;
+      }
+
+      function getDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function showError(message) {
+        storageError.textContent = message;
+        storageError.hidden = false;
+        canSave = false;
+      }
+
+      function loadRecords() {
+        try {
+          const saved = localStorage.getItem(RECORDS_KEY);
+          records = saved ? JSON.parse(saved) : {};
+          if (!records || typeof records !== "object") {
+            records = {};
+          }
+        } catch (error) {
+          records = {};
+          showError("تعذر تحميل السجلات المحفوظة.");
+        }
+      }
+
+      function loadHourlyRate() {
+        try {
+          const saved = localStorage.getItem(HOURLY_RATE_KEY);
+          if (saved !== null) {
+            hourlyRate.value = saved;
+          }
+
+          const collapsed = localStorage.getItem(RATE_OPEN_KEY) === "true";
+          hourlyDetails.open = !collapsed;
+          updateArrow();
+        } catch (error) {
+          hourlyDetails.open = true;
+          updateArrow();
+        }
+      }
+
+      function saveHourlyRate() {
+        if (!canSave) return;
+
+        try {
+          if (hourlyRate.value === "") {
+            localStorage.removeItem(HOURLY_RATE_KEY);
+          } else {
+            localStorage.setItem(HOURLY_RATE_KEY, hourlyRate.value);
+          }
+        } catch (error) {
+          showError("تعذر حفظ سعر الساعة.");
+        }
+
+        updateSalary();
+      }
+
+      function saveRateOpenState() {
+        try {
+          localStorage.setItem(RATE_OPEN_KEY, hourlyDetails.open ? "false" : "true");
+        } catch (error) {
+          showError("تعذر حفظ حالة خانة السعر.");
+        }
+        updateArrow();
+      }
+
+      function updateArrow() {
+        hourlyArrow.textContent = hourlyDetails.open ? "⌃" : "⌄";
+      }
+
+      function getSavedTime(value) {
+        if (typeof value !== "string") return null;
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return null;
+        return date;
+      }
+
+      function getDayMinutes(dayRecord) {
+        const start = getSavedTime(dayRecord.checkIn);
+        const end = getSavedTime(dayRecord.checkOut);
+        if (!start || !end) return null;
+
+        const minutes = Math.floor((end.getTime() - start.getTime()) / 60000);
+        return minutes >= 0 ? minutes : null;
+      }
+
+      function formatMinutes(minutes) {
+        if (minutes === null) return "—";
+        const hours = Math.floor(minutes / 60);
+        const rest = minutes % 60;
+        return `${arabicNumbers.format(hours)} س ${arabicNumbers.format(rest)} د`;
+      }
+
+      function updateSalary() {
+        if (hourlyRate.value === "") {
+          salaryTotal.textContent = "أدخل سعر الساعة";
+          return;
+        }
+
+        const rate = Number(hourlyRate.value);
+        if (!Number.isFinite(rate) || rate < 0) {
+          salaryTotal.textContent = "أدخل سعرًا صحيحًا";
+          return;
+        }
+
+        const amount = (weeklyMinutes / 60) * rate;
+        salaryTotal.textContent = new Intl.NumberFormat("ar-EG", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(amount);
+      }
+
+      function saveRecord(dateKey, type, time) {
+        if (!canSave) return;
+
+        try {
+          const dayRecord = { ...(records[dateKey] || {}) };
+          dayRecord[type] = time;
+          records[dateKey] = dayRecord;
+          localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+          renderWeek();
+        } catch (error) {
+          showError("تعذر حفظ السجل.");
+        }
+      }
+
+      function openTimeEditor(dateKey, type, title, savedTime, container) {
+        const editor = document.createElement("div");
+        editor.className = "time-editor";
+
+        const input = document.createElement("input");
+        input.type = "time";
+        input.required = true;
+
+        if (savedTime) {
+          input.value =
+            String(savedTime.getHours()).padStart(2, "0") +
+            ":" +
+            String(savedTime.getMinutes()).padStart(2, "0");
+        }
+
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.textContent = "حفظ";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.className = "cancel-edit";
+        cancelButton.textContent = "إلغاء";
+
+        saveButton.addEventListener("click", () => {
+          if (!input.reportValidity()) return;
+          if (!window.confirm(`هل تريد حفظ وقت ${title}؟`)) return;
+
+          const corrected = new Date(`${dateKey}T${input.value}:00`);
+          saveRecord(dateKey, type, corrected.toISOString());
+        });
+
+        cancelButton.addEventListener("click", () => {
+          editor.remove();
+          container.querySelector(".edit-button")?.removeAttribute("disabled");
+          container.querySelector(".time-button")?.removeAttribute("disabled");
+        });
+
+        editor.append(input, saveButton, cancelButton);
+        container.append(editor);
+      }
+
+      function makeAction(dateKey, type, title, savedValue) {
+        const container = document.createElement("div");
+        container.className = "action";
+
+        const savedTime = getSavedTime(savedValue);
+        const todayKey = getDateKey(new Date());
+        const isToday = dateKey === todayKey;
+        const isPast = dateKey < todayKey;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `time-button${savedTime ? " saved" : ""}`;
+
+        const mark = document.createElement("span");
+        mark.className = "mark";
+        mark.textContent = savedTime ? "✓" : "";
+
+        const text = document.createElement("span");
+        text.className = "action-text";
+
+        const name = document.createElement("strong");
+        name.textContent = title;
+
+        const time = document.createElement("small");
+        time.textContent = savedTime
+          ? timeText.format(savedTime)
+          : isToday
+            ? "اضغط للتسجيل"
+            : isPast
+              ? "إضافة وقت"
+              : "—";
+
+        text.append(name, time);
+        button.append(mark, text);
+        container.append(button);
+
+        if (savedTime) {
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "edit-button";
+          editButton.textContent = "تعديل";
+          editButton.addEventListener("click", () => {
+            editButton.disabled = true;
+            openTimeEditor(dateKey, type, title, savedTime, container);
+          });
+          container.append(editButton);
+        } else if (isToday || isPast) {
+          button.addEventListener("click", () => {
+            if (isToday) {
+              if (!window.confirm(`هل تريد تسجيل وقت ${title} الآن؟`)) return;
+              saveRecord(dateKey, type, new Date().toISOString());
+            } else {
+              button.disabled = true;
+              openTimeEditor(dateKey, type, title, null, container);
+            }
+          });
+        } else {
+          button.disabled = true;
+        }
+
+        return container;
+      }
+
+      function renderWeek() {
+        const today = new Date();
+        const todayKey = getDateKey(today);
+        const currentSaturday = getSaturday(today);
+
+        weekTitle.textContent =
+          getDateKey(weekStart) === getDateKey(currentSaturday) ? "هذا الأسبوع" : "سجل الأسبوع";
+
+        weekRange.textContent =
+          dateText.format(weekStart) +
+          " – " +
+          dateText.format(new Date(
+            weekStart.getFullYear(),
+            weekStart.getMonth(),
+            weekStart.getDate() + 5,
+          ));
+
+        daysList.replaceChildren();
+        weeklyMinutes = 0;
+
+        for (let index = 0; index < weekNames.length; index++) {
+          const date = new Date(
+            weekStart.getFullYear(),
+            weekStart.getMonth(),
+            weekStart.getDate() + index,
+          );
+          const dateKey = getDateKey(date);
+          const dayRecord = records[dateKey] || {};
+
+          const card = document.createElement("article");
+          card.className = "day-card";
+          if (dateKey === todayKey) card.classList.add("today");
+
+          const dayName = document.createElement("div");
+          dayName.className = "day-name";
+
+          const name = document.createElement("h3");
+          name.textContent = weekNames[index];
+
+          const dateLabel = document.createElement("p");
+          dateLabel.textContent = dateText.format(date);
+          dayName.append(name, dateLabel);
+
+          if (dateKey === todayKey) {
+            const todayLabel = document.createElement("small");
+            todayLabel.className = "today-label";
+            todayLabel.textContent = "اليوم";
+            dayName.append(todayLabel);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "day-actions";
+          actions.append(
+            makeAction(dateKey, "checkIn", "الحضور", dayRecord.checkIn),
+            makeAction(dateKey, "checkOut", "الانصراف", dayRecord.checkOut),
+          );
+
+          const dayMinutes = getDayMinutes(dayRecord);
+          if (dayMinutes !== null) weeklyMinutes += dayMinutes;
+
+          const total = document.createElement("div");
+          total.className = "day-total";
+          const totalLabel = document.createElement("span");
+          totalLabel.textContent = "إجمالي الوقت";
+          const totalValue = document.createElement("strong");
+          totalValue.textContent = formatMinutes(dayMinutes);
+          total.append(totalLabel, totalValue);
+
+          card.append(dayName, actions, total);
+          daysList.append(card);
+        }
+
+        weeklyHours.textContent = formatMinutes(weeklyMinutes);
+        updateSalary();
+      }
+
+      document.querySelector("#previous-week").addEventListener("click", () => {
+        weekStart.setDate(weekStart.getDate() - 7);
+        renderWeek();
+      });
+
+      document.querySelector("#next-week").addEventListener("click", () => {
+        weekStart.setDate(weekStart.getDate() + 7);
+        renderWeek();
+      });
+
+      hourlyRate.addEventListener("input", updateSalary);
+      hourlyRate.addEventListener("change", saveHourlyRate);
+      hourlyDetails.addEventListener("toggle", saveRateOpenState);
+
+      loadRecords();
+      loadHourlyRate();
+      renderWeek();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,441 @@
+:root {
+  font-family: Tahoma, Arial, sans-serif;
+  color: #172b4d;
+  background: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  padding: 24px 12px 40px;
+  background: #f4f7fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.header,
+.card {
+  background: #ffffff;
+  border: 1px solid #e7ecf3;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgb(26 55 95 / 7%);
+}
+
+.header {
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  place-items: center;
+  color: #ffffff;
+  font-size: 26px;
+  background: #247b62;
+  border-radius: 16px;
+}
+
+.small-title {
+  margin: 0;
+  color: #718198;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 3px 0;
+  font-size: 28px;
+}
+
+.description {
+  margin: 6px 0 14px;
+  color: #718198;
+  font-size: 13px;
+}
+
+.work-time {
+  padding: 9px;
+  color: #356c5a;
+  font-size: 12px;
+  background: #eff8f4;
+  border-radius: 10px;
+}
+
+.card {
+  margin-top: 16px;
+  padding: 16px 12px;
+}
+
+.week-top {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.week-name {
+  text-align: center;
+}
+
+.week-name h2,
+.week-name p {
+  margin: 0;
+}
+
+.week-name h2 {
+  font-size: 17px;
+}
+
+.week-name p {
+  color: #8693a6;
+  font-size: 10px;
+}
+
+.week-button {
+  width: 38px;
+  height: 38px;
+  color: #52647e;
+  font-size: 26px;
+  cursor: pointer;
+  background: #f4f7fb;
+  border: 0;
+  border-radius: 10px;
+}
+
+.storage-error {
+  margin: 0 0 10px;
+  padding: 9px;
+  color: #8b3838;
+  font-size: 12px;
+  background: #fff1f0;
+  border-radius: 8px;
+}
+
+.days {
+  display: grid;
+  gap: 9px;
+}
+
+.day-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 7px;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+}
+
+.day-card.today {
+  background: #fbfefc;
+  border-color: #b7dece;
+}
+
+.day-name h3,
+.day-name p {
+  margin: 0;
+}
+
+.day-name h3 {
+  font-size: 13px;
+}
+
+.day-name p {
+  color: #8693a6;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.today-label {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 6px;
+  color: #247b62;
+  font-size: 9px;
+  background: #e7f5ee;
+  border-radius: 10px;
+}
+
+.day-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.action {
+  display: grid;
+  gap: 3px;
+}
+
+.time-button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 5px;
+  color: #41526b;
+  text-align: right;
+  cursor: pointer;
+  background: #f6f8fb;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.time-button.saved {
+  color: #247b62;
+  background: #eff8f4;
+}
+
+.time-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.mark {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  color: #ffffff;
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #c9d2df;
+  border-radius: 5px;
+}
+
+.time-button.saved .mark {
+  background: #247b62;
+  border-color: #247b62;
+}
+
+.action-text {
+  display: grid;
+  min-width: 0;
+}
+
+.action-text strong,
+.action-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action-text strong {
+  font-size: 9px;
+}
+
+.action-text small {
+  color: #8491a4;
+  font-size: 8px;
+}
+
+.edit-button,
+.time-editor button {
+  padding: 3px 4px;
+  font-size: 9px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+}
+
+.edit-button {
+  color: #64758c;
+  background: #f0f3f7;
+}
+
+.time-editor {
+  display: grid;
+  grid-template-columns: 1fr 42px 42px;
+  gap: 3px;
+}
+
+.time-editor input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #dce4ee;
+  border-radius: 6px;
+}
+
+.time-editor button {
+  color: #ffffff;
+  background: #247b62;
+}
+
+.time-editor .cancel-edit {
+  color: #64758c;
+  background: #f0f3f7;
+}
+
+.day-total,
+.weekly-total {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  background: #f6f8fb;
+  border-radius: 10px;
+}
+
+.day-total {
+  min-height: 46px;
+  align-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+}
+
+.day-total span {
+  color: #718198;
+  font-size: 8px;
+}
+
+.day-total strong {
+  color: #247b62;
+  font-size: 9px;
+}
+
+.weekly-total {
+  margin-top: 12px;
+  gap: 3px;
+  padding: 12px;
+  background: #eff8f4;
+  border: 1px solid #dcefe5;
+  border-radius: 12px;
+}
+
+.weekly-total span,
+.weekly-total small {
+  color: #356c5a;
+  font-size: 11px;
+}
+
+.weekly-total strong {
+  color: #247b62;
+  font-size: 20px;
+}
+
+.weekly-total small {
+  color: #718198;
+  font-size: 9px;
+}
+
+.salary-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+details,
+.salary-total {
+  min-width: 0;
+  text-align: center;
+  background: #f6f8fb;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+}
+
+details {
+  overflow: hidden;
+}
+
+summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  color: #356c5a;
+  font-size: 12px;
+  font-weight: bold;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.arrow {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  background: #e7f5ee;
+  border-radius: 50%;
+}
+
+.hourly-content {
+  display: grid;
+  gap: 5px;
+  padding: 0 8px 8px;
+}
+
+.hourly-content input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  text-align: center;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+}
+
+.hourly-content small,
+.salary-total small {
+  color: #718198;
+  font-size: 8px;
+}
+
+.salary-total {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 8px;
+  background: #eff8f4;
+  border-color: #dcefe5;
+}
+
+.salary-total span {
+  color: #356c5a;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.salary-total strong {
+  color: #247b62;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.privacy {
+  margin: 12px 0 0;
+  color: #8a97a9;
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .salary-box {
+    grid-template-columns: 1fr;
+  }
+
+  .day-card {
+    grid-template-columns: 54px minmax(0, 1fr) 54px;
+  }
+}
