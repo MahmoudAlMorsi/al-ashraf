@@ -9,6 +9,18 @@ const storageKey = "work-follow-up-draft";
 const historyKey = "work-follow-up-history";
 let currentDate = "";
 
+document.querySelectorAll(".system-nav-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".system-nav-button").forEach((item) => item.classList.remove("active"));
+    document.querySelectorAll(".system-view").forEach((view) => {
+      view.hidden = true;
+    });
+
+    button.classList.add("active");
+    document.getElementById(button.dataset.view).hidden = false;
+  });
+});
+
 function createSelect(options, value, field) {
   const select = document.createElement("select");
   select.dataset.field = field;
@@ -208,18 +220,6 @@ document.getElementById("saveHistoryButton").addEventListener("click", () => {
   localStorage.setItem(historyKey, JSON.stringify(history));
   saveDraft();
   renderHistory();
-
-  document.querySelectorAll(".system-nav-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".system-nav-button").forEach((item) => item.classList.remove("active"));
-      document.querySelectorAll(".system-view").forEach((view) => {
-        view.hidden = true;
-      });
-
-      button.classList.add("active");
-      document.getElementById(button.dataset.view).hidden = false;
-    });
-  });
 });
 
 document.getElementById("historyList").addEventListener("click", (event) => {

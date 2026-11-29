@@ -63,6 +63,10 @@ select {
   width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .attendance-view iframe {
   width: 100%;
   min-height: 900px;
