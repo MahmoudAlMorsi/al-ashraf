@@ -322,6 +322,7 @@ tbody tr:hover td {
 .col-main { width: 150px; }
 .col-cut { width: 150px; }
 .col-check { width: 120px; }
+.col-notes { width: 220px; }
 .col-action { width: 70px; }
 
 input,

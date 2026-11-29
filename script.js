@@ -54,12 +54,14 @@ function createRow(row = {}) {
     <td class="cut-slot"></td>
     <td class="cut-slot"></td>
     <td><div class="check-control"><button type="button" data-field="checked" title="اضغط للتغيير">—</button></div></td>
+    <td><input data-field="notes" type="text" value="" placeholder="اكتب ملاحظة" autocomplete="off"></td>
     <td><button class="delete-button" type="button" title="حذف الصف">×</button></td>
   `;
 
   tr.querySelector('[data-field="customer"]').value = row.customer || "";
   tr.querySelector('[data-field="color"]').value = row.color || "";
   tr.querySelector('[data-field="time"]').value = row.time || "";
+  tr.querySelector('[data-field="notes"]').value = row.notes || "";
 
   tr.querySelectorAll(".main-slot")[0].append(createSelect(paintingMainOptions, row.paintMain1, "paintMain1"));
   tr.querySelectorAll(".main-slot")[1].append(createSelect(paintingMainOptions, row.paintMain2, "paintMain2"));
