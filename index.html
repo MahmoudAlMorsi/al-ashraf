@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحة متابعة الشغل</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">م</span>
+        <div>
+          <p class="eyebrow">نظام المتابعة</p>
+          <h1>متابعة شغل الشركة</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="date-card" for="pageDate">
+          <span>التاريخ</span>
+          <input id="pageDate" type="date" aria-label="تاريخ الصفحة">
+        </label>
+        <button class="icon-button" id="printButton" type="button" title="طباعة">طباعة</button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div>
+        <h2>جدول المتابعة اليومي</h2>
+        <p>أضف الصفوف وعدّل الخانات مباشرة</p>
+      </div>
+      <div class="toolbar-actions">
+        <button class="button button-secondary" id="clearButton" type="button">مسح الكل</button>
+        <button class="button button-secondary" id="importButton" type="button">استيراد</button>
+        <button class="button button-secondary" id="exportButton" type="button">تصدير</button>
+      </div>
+    </section>
+
+    <section class="add-row-bar" aria-label="إضافة صف جديد">
+      <button class="button button-primary add-row-button" id="addRowButton" type="button">
+        <span aria-hidden="true">+</span>
+        إضافة صف
+      </button>
+    </section>
+
+    <section class="history-panel" aria-label="سجل الصفحات">
+      <div class="history-head">
+        <div>
+          <h2>سجل الأيام</h2>
+          <p>افتح الصفحة المحفوظة لأي تاريخ أو احفظ التاريخ الحالي</p>
+        </div>
+        <button class="button button-primary" id="saveHistoryButton" type="button">حفظ في السجل</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="table-shell" aria-label="جدول متابعة الشغل">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-name">اسم العميل</th>
+              <th class="col-number">اللون</th>
+              <th class="col-time">الساعة</th>
+              <th class="col-main">دهان - الأساسي 1</th>
+              <th class="col-main">دهان - الأساسي 2</th>
+              <th class="col-cut">قصافة - 1</th>
+              <th class="col-cut">قصافة - 2</th>
+              <th class="col-check">تمت المعاينة</th>
+              <th class="col-action">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="rowCount">0 صفوف</span>
+        <span>يتم الحفظ تلقائياً على هذا الجهاز</span>
+      </div>
+    </section>
+  </main>
+
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <script src="script.js"></script>
+</body>
+</html>
