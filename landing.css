@@ -201,23 +201,24 @@ body {
     grid-row: 1;
   }
 
+  .followup-button {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 145px;
+    height: auto;
+  }
+
   .quick-notes {
     grid-column: 1;
     grid-row: 2;
     padding: 9px;
   }
 
-  .followup-button {
-    grid-column: 2;
-    grid-row: 2;
-    min-height: 0;
-    height: 100%;
-  }
-
   .notes-button {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2;
     min-height: 105px;
+    height: 100%;
   }
 
   .quick-notes label {
