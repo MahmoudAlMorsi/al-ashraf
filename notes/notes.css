@@ -1,0 +1,315 @@
+:root {
+  --navy: #12366a;
+  --blue: #2563eb;
+  --green: #247b62;
+  --border: #dfe6ef;
+  --text: #17243a;
+  --muted: #718096;
+  --background: #f3f6fa;
+  --danger: #dc3545;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.top-nav,
+.page {
+  width: min(100% - 28px, 900px);
+  margin-inline: auto;
+}
+
+.top-nav {
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--navy);
+  text-decoration: none;
+  padding-inline: 14px;
+  font-weight: 800;
+}
+
+.page {
+  padding-bottom: 40px;
+}
+
+.header,
+.composer,
+.notes-section {
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: 0 10px 24px rgba(20, 45, 78, .07);
+}
+
+.header {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 16px 16px 0 0;
+  background: var(--navy);
+  color: white;
+  padding: 16px 22px;
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 14px;
+  background: rgba(255,255,255,.12);
+  font-size: 28px;
+}
+
+.header p,
+.header h1,
+.notes-heading h2,
+.notes-heading p {
+  margin: 0;
+}
+
+.header p {
+  color: #bdcdf0;
+  font-size: 12px;
+}
+
+.header h1 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.composer {
+  border-top: 0;
+  padding: 18px 22px 22px;
+}
+
+.composer-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.composer label {
+  display: grid;
+  gap: 6px;
+  color: #506078;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input {
+  height: 44px;
+  padding-inline: 10px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.8;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #75a3ed;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+#noteDate,
+#noteTime {
+  direction: ltr;
+  text-align: right;
+}
+
+.add-button {
+  height: 44px;
+  margin-top: 12px;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  padding-inline: 18px;
+  font-weight: 800;
+}
+
+.add-button span {
+  margin-left: 6px;
+  font-size: 18px;
+}
+
+.notes-section {
+  margin-top: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.notes-heading {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  background: #fbfcfe;
+}
+
+.notes-heading h2 {
+  font-size: 16px;
+}
+
+.notes-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.empty-state {
+  padding: 28px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note-card {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  padding: 12px;
+}
+
+.note-card.past {
+  border-right: 4px solid #93a4bc;
+}
+
+.note-card.future {
+  border-right: 4px solid var(--blue);
+}
+
+.note-card.today {
+  border-right: 4px solid var(--green);
+}
+
+.note-meta {
+  display: grid;
+  gap: 4px;
+  color: #506078;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.note-meta strong {
+  color: var(--navy);
+  direction: ltr;
+  text-align: right;
+}
+
+.note-content {
+  min-height: 42px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.note-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.note-actions button {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  padding-inline: 10px;
+  color: #506078;
+  font-weight: 800;
+}
+
+.note-actions .delete-note {
+  border-color: #f1caca;
+  color: var(--danger);
+}
+
+.edit-fields {
+  display: grid;
+  grid-template-columns: 150px 110px minmax(0, 1fr);
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.edit-fields textarea {
+  min-height: 70px;
+}
+
+.edit-fields input {
+  direction: ltr;
+  text-align: right;
+}
+
+@media (max-width: 650px) {
+  .top-nav,
+  .page {
+    width: min(100% - 20px, 900px);
+  }
+
+  .composer-fields,
+  .edit-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .note-card {
+    grid-template-columns: 1fr;
+  }
+
+  .note-actions {
+    justify-content: flex-end;
+  }
+}

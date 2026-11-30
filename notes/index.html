@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الملاحظات</title>
+  <link rel="stylesheet" href="notes.css?v=20261130">
+</head>
+<body>
+  <nav class="top-nav" aria-label="التنقل">
+    <a class="back-button" href="../index.html?home=1">→ القائمة الرئيسية</a>
+  </nav>
+
+  <main class="page">
+    <header class="header">
+      <span class="header-icon" aria-hidden="true">✎</span>
+      <div>
+        <p>سجل التذكيرات والملاحظات</p>
+        <h1>الملاحظات</h1>
+      </div>
+    </header>
+
+    <section class="composer" aria-label="إضافة ملاحظة">
+      <div class="composer-fields">
+        <label>
+          <span>التاريخ</span>
+          <input id="noteDate" type="date">
+        </label>
+        <label>
+          <span>الوقت</span>
+          <input id="noteTime" type="time">
+        </label>
+      </div>
+
+      <label class="textarea-label" for="noteText">
+        <span>الملاحظة</span>
+        <textarea id="noteText" rows="4" placeholder="اكتب الملاحظات هنا&#10;كل سطر يدخل كملاحظة منفصلة"></textarea>
+      </label>
+
+      <button id="addNoteButton" class="add-button" type="button">
+        <span aria-hidden="true">+</span>
+        إضافة الملاحظات
+      </button>
+    </section>
+
+    <section class="notes-section" aria-label="قائمة الملاحظات">
+      <div class="notes-heading">
+        <div>
+          <h2>قائمة الملاحظات</h2>
+          <p id="notesCount">0 ملاحظات</p>
+        </div>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+  </main>
+
+  <script src="notes.js?v=20261130"></script>
+</body>
+</html>

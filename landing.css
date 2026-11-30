@@ -155,6 +155,15 @@ body {
 }
 
 .notes-button {
+  border-color: #dbe3ef;
+}
+
+.notes-button .menu-icon {
+  background: #fff7e8;
+  color: #a66b16;
+}
+
+.notes-button {
   border-color: #d8ece3;
 }
 
