@@ -154,6 +154,20 @@ body {
   border-color: #dbe3ef;
 }
 
+.notes-button {
+  min-height: 120px;
+  border-color: #d8ece3;
+}
+
+.notes-button .menu-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #edf8f3;
+  color: #247b62;
+  font-size: 30px;
+}
+
 @media (max-width: 600px) {
   .landing {
     gap: 20px;
@@ -198,6 +212,12 @@ body {
     grid-row: 2;
     min-height: 0;
     height: 100%;
+  }
+
+  .notes-button {
+    grid-column: 2;
+    grid-row: 3;
+    min-height: 105px;
   }
 
   .quick-notes label {
