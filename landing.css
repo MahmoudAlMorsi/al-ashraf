@@ -64,11 +64,51 @@ body {
 }
 
 .landing-menu {
-  width: min(760px, 100%);
+  width: min(1140px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+.menu-column {
+  display: grid;
+  gap: 10px;
+}
+
+.quick-notes {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(20, 45, 78, .06);
+}
+
+.quick-notes label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.quick-notes textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+  border: 1px solid #d7dfeb;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcfe;
+  color: var(--text);
+  padding: 10px;
+  font: inherit;
+  line-height: 1.7;
+}
+
+.quick-notes textarea:focus {
+  border-color: #75a3ed;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
 }
 
 .main-menu-button {
@@ -114,6 +154,15 @@ body {
   border-color: #dbe3ef;
 }
 
+.notes-button {
+  border-color: #d8ece3;
+}
+
+.notes-button .menu-icon {
+  background: #edf8f3;
+  color: #247b62;
+}
+
 @media (max-width: 600px) {
   .landing {
     gap: 20px;
@@ -132,6 +181,7 @@ body {
   }
 
   .landing-menu {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 

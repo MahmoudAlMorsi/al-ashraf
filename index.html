@@ -15,14 +15,27 @@
     </header>
 
     <nav class="landing-menu" aria-label="القائمة الرئيسية">
-      <a class="main-menu-button attendance-button" href="attendance/index.html" data-system="attendance">
-        <span class="menu-icon" aria-hidden="true">◷</span>
-        <strong>حضور وانصراف</strong>
-      </a>
+      <div class="menu-column">
+        <a class="main-menu-button attendance-button" href="attendance/index.html" data-system="attendance">
+          <span class="menu-icon" aria-hidden="true">◷</span>
+          <strong>حضور وانصراف</strong>
+        </a>
+        <section class="quick-notes" aria-label="الملاحظات">
+          <label for="mainNotes">الملاحظات</label>
+          <textarea id="mainNotes" rows="5" placeholder="اكتب الملاحظات هنا"></textarea>
+        </section>
+      </div>
 
+      <div class="menu-column">
       <a class="main-menu-button followup-button" href="follow-up/index.html" data-system="follow-up">
         <span class="menu-icon" aria-hidden="true">≡</span>
         <strong>إشراف داخلي</strong>
+      </a>
+      </div>
+
+      <a class="main-menu-button notes-button" href="notes/index.html" data-system="notes">
+        <span class="menu-icon" aria-hidden="true">✎</span>
+        <strong>الملاحظات</strong>
       </a>
     </nav>
   </main>
