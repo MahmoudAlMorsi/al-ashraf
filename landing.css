@@ -67,7 +67,7 @@ body {
   width: min(1140px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -154,24 +154,6 @@ body {
   border-color: #dbe3ef;
 }
 
-.notes-button {
-  border-color: #dbe3ef;
-}
-
-.notes-button .menu-icon {
-  background: #fff7e8;
-  color: #a66b16;
-}
-
-.notes-button {
-  border-color: #d8ece3;
-}
-
-.notes-button .menu-icon {
-  background: #edf8f3;
-  color: #247b62;
-}
-
 @media (max-width: 600px) {
   .landing {
     gap: 20px;
@@ -190,12 +172,48 @@ body {
   }
 
   .landing-menu {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: stretch;
     gap: 10px;
   }
 
+  .menu-column {
+    display: contents;
+  }
+
+  .attendance-button {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .quick-notes {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 9px;
+  }
+
+  .followup-button {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .quick-notes label {
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+
+  .quick-notes textarea {
+    min-height: 76px;
+    height: 76px;
+    padding: 7px;
+    font-size: 13px;
+  }
+
   .main-menu-button {
-    min-height: 180px;
+    min-height: 145px;
     border-radius: 16px;
   }
 
